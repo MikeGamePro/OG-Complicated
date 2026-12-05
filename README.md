@@ -64,7 +64,7 @@
 | **Convoluted** | Only complications. All the complications. | Condition Toggles | All complications (except Twisted) are toggled on and all rules are toggled off.
 | **Silent But Deadly** | Orbs are invisible. And they kill you. | Increment Values, New Condition Delay, Condition Toggles, Active Conditions | Scaled based on difficulty - will update with a full table later. The only conditions toggled on are Hidden Treasure and Rotten Eggs. There is no time between conditions.
 | **Bad Money** | Orbs subtract 10 seconds. | Increment Values, Condition Toggles | Scaled based on difficulty - will update with a full table later. Toggles off Cash Grab, Orb Hunt, and Limited Time Offer.
-| **Overwhelming** | Five active conditions. | Active Conditions, New Condition Delay | Scaled based on difficulty - will update with a full table later.
+| **Overwhelming** | Five active conditions. | Active Conditions, New Condition Delay | Five condition slots are always active. Scaled based on difficulty - will update with a full table later.
 
 ## Condition Index
 
@@ -179,7 +179,6 @@
 ## Seeds
 - This mod supports seeds, which means each run has a sequence of numbers that determines all of its RNG. The seed is displayed on the bottom-left of the screen, and you can use that seed to roll the exact same RNG for another run! This is also nice for races.
 - To input a custom seed, access the OpenGOAL toolbar by pressing Left Alt. Then select Tools -> Complicated Seed and input the seed into the box. The next run will use that seed! Leave this blank for a random seed.
-- **Note:** The seed's RNG is prone to divergence or branching based on player action. Each condition roll takes into account many factors (your location, orb count, active punishments, etc.), meaning rolls can vary wildly based on where you are and what you do at certain moments. As long as you play the same, the RNG will be the same too!
 
 ## Final Score
 - The final score is just something fun I added after OutrageousJosh gave me the idea. You can see it during the credits after a completed run.
