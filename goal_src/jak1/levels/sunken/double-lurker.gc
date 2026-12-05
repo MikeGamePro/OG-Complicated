@@ -239,6 +239,9 @@
         (suspend))))
 
 (defstate double-lurker-top-on-shoulders-die (double-lurker-top)
+  :enter
+    (behavior ()
+      (notify-enemy-death self))
   :code
     (behavior ()
       (logclear! (-> self mask) (process-mask actor-pause))
