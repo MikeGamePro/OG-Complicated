@@ -21,7 +21,10 @@
   (set! (-> *MOD-rng-bank* content-state) (the uint 1))
   (set! (-> *MOD-rng-bank* punish-state) (the uint 1))
   (set! (-> *MOD-rng-bank* seed-display) (the uint 0))
+  (set! (-> *MOD-rng-bank* roll-index) 0)
   (none))
+
+(def-save-field-pair mod-rng-roll-index-save-value mod-rng-roll-index-resume-from-save (-> *MOD-rng-bank* roll-index))
 
 (defun mod-rule-context-reset! ()
   (mod-rules-reset-core)

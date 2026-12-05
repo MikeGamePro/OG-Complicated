@@ -98,6 +98,8 @@ if the result of rand-vu-int-range is 1, then DANCE! if it is not 1, then Don't 
 
 (define-extern mod-rule-roll-possible? (function symbol))
 
+(define-extern mod-shuffle-trivia-choices (function int none))
+
 (defmacro def-save-field-pair (save-name resume-name place)
   `(begin
     (defun ,save-name ()
@@ -366,7 +368,8 @@ if the result of rand-vu-int-range is 1, then DANCE! if it is not 1, then Don't 
   (let ((content-hash (mod-rng-hash-u32 (+ master-seed (the uint 1))))
         (punish-hash (mod-rng-hash-u32 (+ master-seed (the uint 2)))))
     (set! (-> *MOD-rng-bank* content-state) (if (= content-hash 0) (the uint 1) content-hash))
-    (set! (-> *MOD-rng-bank* punish-state) (if (= punish-hash 0) (the uint 1) punish-hash)))
+    (set! (-> *MOD-rng-bank* punish-state) (if (= punish-hash 0) (the uint 1) punish-hash))
+    (set! (-> *MOD-rng-bank* roll-index) 0))
   (none))
 
 ;; Advance the content RNG one xorshift32 step. Content (rule rolls, quizzes) and punishment use
@@ -407,6 +410,39 @@ if the result of rand-vu-int-range is 1, then DANCE! if it is not 1, then Don't 
 (defun mod-rand-float-range ((lo float) (hi float))
   (let ((r (logand (mod-rng-content-next-u32) (the uint #x7fffffff))))
     (+ lo (* (- hi lo) (/ (the float r) 2147483648.0)))))
+
+(defun mod-rng-roll-key-u ((roll int) (cond-idx int))
+  (let* ((h1 (mod-rng-hash-u32 (+ (-> *MOD-rng-bank* seed-display) (the uint 3))))
+         (h2 (mod-rng-hash-u32 (+ h1 (the uint roll))))
+         (h3 (mod-rng-hash-u32 (+ h2 (the uint cond-idx))))
+         (r (logand h3 (the uint #x7fffffff))))
+    (/ (+ (the float r) 0.5) 2147483648.0)))
+
+;; Separate salt from the condition keys.
+(defun mod-rng-punish-key-u ((roll int) (punish-idx int))
+  (let* ((h1 (mod-rng-hash-u32 (+ (-> *MOD-rng-bank* seed-display) (the uint 5))))
+         (h2 (mod-rng-hash-u32 (+ h1 (the uint roll))))
+         (h3 (mod-rng-hash-u32 (+ h2 (the uint punish-idx))))
+         (r (logand h3 (the uint #x7fffffff))))
+    (/ (+ (the float r) 0.5) 2147483648.0)))
+
+;; Results are identical on every machine.
+(defun mod-ln-unit ((u float))
+  (let ((e 0)
+        (m u))
+    (while (< m 0.5)
+      (set! m (* m 2.0))
+      (+! e 1))
+    (let* ((z (/ (- m 1.0) (+ m 1.0)))
+           (z2 (* z z))
+           (series (* (* 2.0 z) (+ 1.0 (* z2 (+ 0.33333334 (* z2 (+ 0.2 (* z2 0.14285715)))))))))
+      (- series (* (the float e) 0.6931472)))))
+
+;; Restart the content stream so a condition's content doesn't depend on earlier draws.
+(defun mod-rng-content-reseed! ((roll int))
+  (let ((h (mod-rng-hash-u32 (+ (mod-rng-hash-u32 (+ (-> *MOD-rng-bank* seed-display) (the uint 4))) (the uint roll)))))
+    (set! (-> *MOD-rng-bank* content-state) (if (= h 0) (the uint 1) h)))
+  (none))
 
 ;; Array lookup. Returns #f when idx is out of range.
 (defun mod-symbol-at ((ids (array symbol)) (idx int))

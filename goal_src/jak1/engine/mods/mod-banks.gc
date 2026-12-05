@@ -176,9 +176,10 @@
 (deftype mod-rng-bank (structure)
   ((content-state uint)
    (punish-state  uint)
-   (seed-display  uint)))
+   (seed-display  uint)
+   (roll-index    int32)))
 
-(define *MOD-rng-bank* (new 'static 'mod-rng-bank :content-state 1 :punish-state 1 :seed-display 0))
+(define *MOD-rng-bank* (new 'static 'mod-rng-bank :content-state 1 :punish-state 1 :seed-display 0 :roll-index 0))
 
 (deftype mod-quiz-bank (structure)
   ((math-val1                    int32)

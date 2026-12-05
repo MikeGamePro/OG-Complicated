@@ -472,12 +472,17 @@
 
 (defmacro consider-punishment (sym weight &rest conds)
   `(when (and ,@conds (punishment-toggle-enabled? ',sym) (mod-punishment-rollable? ',sym))
-    (let ((w ,weight)) (+! running-total w) (when (< (mod-rand-punish-int-range 0 running-total) w) (set! selected ',sym)))))
+    (let ((score (/ (mod-ln-unit (mod-rng-punish-key-u roll (mod-punishment-index-from-id ',sym))) (the float ,weight))))
+      (when (or (not found?) (> score best-score))
+        (set! found? #t)
+        (set! best-score score)
+        (set! selected ',sym)))))
 
 ;; Defaults to time loss if nothing else is chosen.
-(defun mod-random-available-punishment ((rule-id symbol))
+(defun mod-random-available-punishment ((rule-id symbol) (roll int))
   (let ((selected 'punishment-countdown)
-        (running-total 0))
+        (found? #f)
+        (best-score -1000000000.0))
     (consider-punishment punishment-countdown
                          10
                          (not (or (eq? rule-id 'rule-for-billy)
