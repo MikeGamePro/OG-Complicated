@@ -16,6 +16,16 @@
 
 (define-extern mod-cell-blocked? (function symbol))
 
+(defun process-taskable-talk-blocked? ((this process-taskable))
+  (and (mod-cell-blocked?)
+       (not (or (= (-> this type symbol) 'assistant)
+                (= (-> this type symbol) 'assistant-firecanyon)
+                (= (-> this type symbol) 'assistant-lavatube-start)
+                (= (-> this type symbol) 'assistant-villagec)
+                (= (-> this type symbol) 'assistant-lavatube-end)
+                (= (-> this type symbol) 'assistant-bluehut)
+                (= (-> this type symbol) 'assistant-levitator)))))
+
 (defmethod process-taskable-method-52 ((this process-taskable))
   (let ((v1-1 (-> this draw shadow-ctrl)))
     (when v1-1
@@ -566,7 +576,7 @@
       (cond
         ((not *target*))
         ((begin
-           (let ((blocked-talk? (mod-cell-blocked?))) (if blocked-talk? (set! (-> self will-talk) #f)))
+           (let ((blocked-talk? (process-taskable-talk-blocked? self))) (if blocked-talk? (set! (-> self will-talk) #f)))
            (not (-> self will-talk)))
          (if (>= (- (-> *display* game-frame-counter) (-> self last-talk)) (seconds 10)) (set! (-> self will-talk) #t)))
         ((begin
