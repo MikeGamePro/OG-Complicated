@@ -488,6 +488,7 @@
                    (eq? level-name 'finalboss)
                    (and (mod-rule-active? 'rule-button-pusher) (or (eq? level-name 'sunken) (eq? level-name 'sunkenb)))
                    (string= checkpoint-name "firecanyon-start")
+                   (string= checkpoint-name "ogre-race")
                    (eq? level-name 'lavatube))
              0
              54))
