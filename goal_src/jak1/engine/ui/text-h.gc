@@ -952,6 +952,8 @@
   (complicated-opts-silent-but-deadly-description #x172e)
   (complicated-opts-bad-money-preset #x172f)
   (complicated-opts-bad-money-description #x1730)
+  (complicated-opts-overwhelming-preset #x1731)
+  (complicated-opts-overwhelming-description #x1732)
   (complicated-opts-restore-defaults #x1999)
   ;; mod text mod-base-change
   (pad-triangle #x2000)

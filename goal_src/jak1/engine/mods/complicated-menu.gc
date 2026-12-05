@@ -823,7 +823,13 @@
      (set! (-> *complicated-settings* cell-increment) (challenge-tier 45.0 30.0 30.0 30.0))
      (set! (-> *complicated-settings* orb-increment) (challenge-tier -5.0 -10.0 -20.0 -30.0))
      (set! (-> *complicated-settings* fly-increment) (challenge-tier 20.0 15.0 12.0 9.0))
-     (set! (-> *complicated-settings* countdown-start-seconds) (challenge-tier 30.0 30.0 30.0 10.0))))
+     (set! (-> *complicated-settings* countdown-start-seconds) (challenge-tier 30.0 30.0 30.0 10.0)))
+    ((eq? preset 'overwhelming)
+     (set! (-> *complicated-settings* target-slot-count) 5.0)
+    ;;  (set! (-> *complicated-settings* cell-increment) (challenge-tier 40.0 30.0 20.0 20.0))
+    ;;  (set! (-> *complicated-settings* orb-increment) (challenge-tier 2.0 1.0 1.0 1.0))
+    ;;  (set! (-> *complicated-settings* fly-increment) (challenge-tier 15.0 10.0 8.0 5.0))
+     (set! (-> *complicated-settings* new-condition-delay-seconds) (challenge-tier 30.0 20.0 20.0 15.0))))
   (none))
 
 (defun apply-challenge-preset! ((preset symbol))
@@ -1022,7 +1028,7 @@
             :name (text-id complicated-opts-new-condition-delay)
             :scale #t
             :param1 0.0
-            :param2 30.0
+            :param2 60.0
             :slider-step-size 1.0
             :on-change
             (lambda ((val object))
@@ -1164,6 +1170,16 @@
             (lambda ()
               (apply-challenge-preset! 'bad-money)
               (none)))
+        ;; [6] OVERWHELMING
+        (new 'static
+              'game-option
+              :option-type (game-option-type confirmation)
+              :name (text-id complicated-opts-overwhelming-preset)
+              :scale #t
+              :on-confirm
+              (lambda ()
+                (apply-challenge-preset! 'overwhelming)
+                (none)))
        ;; [--] BACK
        (new 'static
             'game-option
