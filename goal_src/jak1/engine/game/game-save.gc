@@ -68,6 +68,10 @@
 
 (define-extern mod-rng-seed-display-resume-from-save (function int none))
 
+(define-extern mod-rng-roll-index-resume-from-save (function int none))
+
+(define-extern mod-rng-roll-index-save-value (function int))
+
 (define-extern mod-rng-reset-state! (function none))
 
 (define-extern mod-rule-context-reset! (function none))
@@ -303,7 +307,8 @@
   (mod-stats-conditions-skipped 545)
   (mod-rule-slot3-end-time 546)
   (mod-rule-slot4-end-time 547)
-  (mod-rule-slot-progress2 548))
+  (mod-rule-slot-progress2 548)
+  (mod-rng-roll-index 549))
 
 ;; DECOMP BEGINS
 
@@ -949,7 +954,11 @@
                                                                                                             (set! (-> a0-127 elt-type) (game-save-elt mod-rule-slot-progress2))
                                                                                                             (set! (-> a0-127 elt-count) 0)
                                                                                                             (set! (-> a0-127 user-uint64) (the-as uint (mod-rule-slot-progress2-save-value))))
-                                                                                                          (set! (-> arg0 length) (&- (&+ v1-113 624) (the-as uint (the-as pointer (-> arg0 tag)))))))))))))))))))))))))))))))))))))))))))))))))))))))))
+                                                                                                          (let ((a0-128 (the-as game-save-tag (&+ v1-113 624))))
+                                                                                                            (set! (-> a0-128 elt-type) (game-save-elt mod-rng-roll-index))
+                                                                                                            (set! (-> a0-128 elt-count) 0)
+                                                                                                            (set! (-> a0-128 user-uint64) (the-as uint (mod-rng-roll-index-save-value))))
+                                                                                                          (set! (-> arg0 length) (&- (&+ v1-113 640) (the-as uint (the-as pointer (-> arg0 tag)))))))))))))))))))))))))))))))))))))))))))))))))))))))))
   (if (< (-> arg0 allocated-length) (-> arg0 length))
     (format 0 "ERROR: SAVEGAME: fatal error, save is using ~D of ~D bytes." (-> arg0 length) (-> arg0 allocated-length)))
   (none))
@@ -1024,6 +1033,8 @@
            (mod-rule-slot-progress1-resume-from-save (the-as int (-> save-data user-uint64))))
           ((= a0-1 (game-save-elt mod-rule-slot-progress2))
            (mod-rule-slot-progress2-resume-from-save (the-as int (-> save-data user-uint64))))
+          ((= a0-1 (game-save-elt mod-rng-roll-index))
+            (mod-rng-roll-index-resume-from-save (the-as int (-> save-data user-uint64))))
           ((= a0-1 (game-save-elt mod-math-quiz-state))
            (mod-math-quiz-state-resume-from-save (the-as int (-> save-data user-uint64))))
           ((= a0-1 (game-save-elt mod-math-quiz-guess))

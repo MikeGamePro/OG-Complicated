@@ -554,7 +554,7 @@
            (if (or (string= checkpoint-name "firecanyon-start") (and (eq? level-name 'lavatube) on-racer)) 439 0))
           ((eq? id 'complication-bus-driver) (if (or (string= checkpoint-name "firecanyon-start") on-racer) 147 0))
           ((eq? id 'rule-speed) ;; disabled
-           (if (or (and (or (eq? level-name 'ogre) (eq? level-name 'firecanyon) (string= checkpoint-name "lavatube-start")) on-racer)
+           (if (or (and (or (eq? level-name 'ogre) (and (task-closed? (game-task jungle-eggtop) (task-status need-resolution)) (eq? level-name 'firecanyon)) (string= checkpoint-name "lavatube-start")) on-racer)
                    (string= checkpoint-name "rolling-start"))
              159
              0))
